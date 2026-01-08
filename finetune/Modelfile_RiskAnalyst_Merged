@@ -1,0 +1,14 @@
+FROM ./exports/risk_analyst_merged
+
+TEMPLATE """{{ if .System }}### Instruction:
+{{ .System }}
+
+{{ end }}{{ if .Prompt }}### Input:
+{{ .Prompt }}
+
+{{ end }}### Response:
+"""
+
+PARAMETER stop "### Instruction:"
+PARAMETER stop "### Input:"
+PARAMETER stop "### Response:"

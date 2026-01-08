@@ -1,0 +1,20 @@
+FROM llama3.2:1b
+
+# Point to the LoRA adapter
+ADAPTER ./exports/risk_lora_stable
+
+# Use the same template we trained on
+TEMPLATE """{{ if .System }}### Instruction:
+{{ .System }}
+
+{{ end }}{{ if .Prompt }}### Input:
+{{ .Prompt }}
+
+{{ end }}### Response:
+"""
+
+# Set some parameters
+PARAMETER temperature 0.1
+PARAMETER stop "### Instruction:"
+PARAMETER stop "### Input:"
+PARAMETER stop "### Response:"
