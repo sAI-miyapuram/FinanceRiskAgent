@@ -16,7 +16,14 @@ async def mcp_call(mcp_url: str, run_id: str, tool: str, args: Dict[str, Any]) -
 
 async def analyze_node(state: AgentState) -> Dict[str, Any]:
     """
-    Analyze RAG results, check compliance, and calculate signals via MCP.
+    Orchestrate multi-step analysis including risk identification, policy compliance,
+    and composite scoring.
+    
+    Args:
+        state (AgentState): The current graph state containing research results.
+        
+    Returns:
+        Dict[str, Any]: Analysis results including identified risks and scores.
     """
     mcp_url = state["mcp_url"]
     run_id = state["run_id"]

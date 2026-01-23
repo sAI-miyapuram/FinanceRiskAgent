@@ -4,24 +4,47 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![LLM: Llama 3.2](https://img.shields.io/badge/llm-llama3.2--1b-orange.svg)](https://ollama.ai)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](file:///LICENSE)
+[![Framework: LangGraph](https://img.shields.io/badge/Framework-LangGraph-darkred.svg)](https://langchain-ai.github.io/langgraph/)
 
-An intelligent agent system that analyzes SEC filings to identify and assess financial risks, generating professional board-level reports with full evidence citations.
-
----
-
-## ✨ Features
-
-- 🧠 **Optimized Inference**: Defaulted to `llama3.2-1b` for lightning-fast local analysis.
-- 🎯 **Fine-Tuning Ready**: Built-in synthetic data generation and LoRA training pipeline.
-- 🔍 **Evidence-Driven**: Every risk backed by chunk-level citations from SEC filings.
-- 📊 **Interactive Dashboard**: Full Streamlit UI with risk scoring and historical trends.
-- 🛡️ **MCP Control Plane**: All agent actions routed through auditable, unified tools.
-- 📝 **Board-Ready Reports**: Automated generation of deep-dive risk memos.
+An intelligent multi-agent system that analyzes SEC filings to identify, score, and assess financial risks. It generates professional board-level reports with full evidence citations, ensuring transparency and auditability.
 
 ---
 
-## 🛠️ Quick Start
+## 🖼️ Project Gallery
+
+````carousel
+![Architecture Overview](file:///docs/assets/architecture.png)
+<!-- slide -->
+![Interactive Dashboard Mockup](file:///docs/assets/dashboard.png)
+````
+
+---
+
+## ✨ Key Innovations
+
+- 🧠 **Agentic Orchestration**: Uses **LangGraph** to manage a multi-step workflow (Research → Analysis → Synthesis) with state persistence.
+- 🎯 **Domain-Specific Fine-Tuning**: Features a distillation pipeline to transform Llama 3.2 into a specialized Financial Analyst via LoRA.
+- 🛡️ **MCP-First Architecture**: Implements the **Model Context Protocol** for all tool interactions, providing a unified, auditable control plane.
+- 🔍 **Citation-First RAG**: Uses hybrid search (semantic + keyword) to retrieve evidence from SEC filings, with chunk-level traceability.
+- 📊 **Executive Reporting**: Automatically generates deep-dive risk memos and structured JSON packets for downstream systems.
+
+---
+
+## 🛠️ Technical Stack
+
+| Component | Technology | Role |
+| :--- | :--- | :--- |
+| **Orchestration** | LangGraph | State management and agent workflow |
+| **Intelligence** | Llama 3.2 (1B/3B) | Local LLM inference via Ollama |
+| **Vector DB** | ChromaDB / FAISS | RAG storage for SEC filings |
+| **API Layer** | FastAPI | MCP server implementation |
+| **UI** | Streamlit | Interactive analysis dashboard |
+| **Training** | Unsloth / HuggingFace | Efficient LoRA fine-tuning |
+
+---
+
+## 🚀 Quick Start
 
 ### 1. Environment Setup
 ```powershell
@@ -31,75 +54,76 @@ pip install -r requirements.txt
 ```
 
 ### 2. LLM Configuration (Ollama)
+Ensure [Ollama](https://ollama.ai) is installed and running.
 ```powershell
 ollama pull llama3.2:1b
 ollama serve
 ```
 
-### 3. Launch the Platform
-Run the unified startup script:
+### 3. Execution Steps (Run the Platform)
+
+To launch the full system, use the unified startup script which initializes both the MCP backend and the Streamlit frontend:
+
 ```powershell
+# Unified Startup (Recommended)
 python scripts/start_app.py
 ```
-*   **MCP Server**: http://127.0.0.1:8000
-*   **Streamlit UI**: http://127.0.0.1:8501
+
+#### Manual Execution (Granular Control)
+If you prefer to run components separately for debugging:
+
+1. **Start the MCP Server**:
+   ```powershell
+   python mcp_server/app.py
+   ```
+   *Available at: `http://127.0.0.1:8000`*
+
+2. **Launch the Dashboard**:
+   ```powershell
+   streamlit run streamlit_app.py
+   ```
+   *Available at: `http://127.0.0.1:8501`*
+
+3. **Verify Connection**:
+   Ensure the Streamlit UI indicates "MCP Connected" in the status indicator.
 
 ---
 
-## 🏗️ Architecture
+## 🛠️ Developer Workflows
 
-The system follows a strict **MCP-First** (Model Context Protocol) design. Every capability (RAG search, market data, news) is exposed as a unified tool, ensuring full auditability in `mcp.db`.
-
-```bash
-Research Node ──▶ Analysis Node ──▶ Synthesis Node
-      │                  │                   │
-      ▼                  ▼                   ▼
-  rag.search      risk.analyze       risk.synthesize
-  market.get_*    policy.check       (LLM Summaries)
-  news.get_*      signals.score
+### Data Ingestion
+Before running analysis on a new ticker, ingest the latest SEC filings:
+```powershell
+python scripts/ingest_sec.py --ticker MSFT
 ```
 
----
+### Running a Risk Memo (CLI)
+Generate a full PDF-style markdown memo without the UI:
+```powershell
+python scripts/run_memo.py --ticker TSLA
+```
 
-## 🧠 Fine-Tuning Pipeline
+For detailed technical insights, refer to our specialized guides:
 
-Transform the general model into a domain expert using our distillation pipeline:
-
-1.  **Extract & Label**: Generate high-quality training pairs using a larger teacher model.
-    ```powershell
-    python finetune/prepare_dataset.py
-    ```
-2.  **Evaluate**: Establish a baseline before training.
-    ```powershell
-    python scripts/evaluate_risk.py
-    ```
-3.  **Train**: Use LoRA/Unsloth for efficient local fine-tuning.
-    ```powershell
-    python finetune/train_lora.py
-    ```
+| Guide | Description |
+| :--- | :--- |
+| [Technical Functional Guide](file:///docs/TECHNICAL_FUNCTIONAL_GUIDE.md) | Deep dive into system architecture and data flows. |
+| [Optimization Guide](file:///docs/OPTIMIZATION_GUIDE.md) | Details on inference speed and memory usage. |
+| [Project Status](file:///docs/PROJECT_STATUS.md) | Roadmap and current implementation progress. |
+| [Fine-Tuning Documentation](file:///finetune/README.md) | Instructions for the distillation pipeline. |
 
 ---
 
-## 📊 Evaluation & Audit
+## 🤝 Contributing & License
 
-- **End-to-End Tests**: `python scripts/test_e2e.py`
-- **Baseline Scoring**: `python scripts/evaluate_risk.py`
-- **Audit Logs**: View all low-level agent actions in `mcp.db`.
-
----
-
-## 🤝 Project Structure
-
-- `agents/`: Core LangGraph logic and node definitions.
-- `mcp_server/`: Fast API implementation of the Model Context Protocol.
-- `finetune/`: Data preparation and LoRA training scripts.
-- `scripts/`: Operational tools for ingestion, testing, and evaluation.
-- `data/`: Parsed SEC filings and vector indices.
+Contributions are welcome! Please see [CONTRIBUTING.md](file:///CONTRIBUTING.md) for guidelines.
+This project is licensed under the **MIT License** - see the [LICENSE](file:///LICENSE) file for details.
 
 ---
 
 ## 🙏 Acknowledgments
 
-- **LangGraph**: For the robust agentic orchestration.
+- **LangChain/LangGraph**: For the robust agentic orchestration.
 - **Ollama**: For accessible local LLM inference.
 - **Unsloth**: For making local fine-tuning possible on consumer hardware.
+

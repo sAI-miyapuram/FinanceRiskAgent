@@ -16,7 +16,14 @@ async def mcp_call(mcp_url: str, run_id: str, tool: str, args: Dict[str, Any]) -
 
 async def synthesize_node(state: AgentState) -> Dict[str, Any]:
     """
-    Generate risk memo and risk packet via MCP tool.
+    Finalize the agentic workflow by consolidating all analysis into a 
+    professional board-level risk memo and structured data packet.
+    
+    Args:
+        state (AgentState): The current graph state containing all upstream results.
+        
+    Returns:
+        Dict[str, Any]: Final report content and status.
     """
     mcp_url = state["mcp_url"]
     run_id = state["run_id"]

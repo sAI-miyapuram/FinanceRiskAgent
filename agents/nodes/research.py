@@ -1,4 +1,7 @@
-"""Research node - executes RAG queries via MCP."""
+"""
+Research Node - Executes multi-modal retrieval via MCP.
+This node orchestrated parallel searches across SEC RAG, Market Data, and Financial News.
+"""
 
 import asyncio
 import httpx
@@ -28,7 +31,13 @@ async def mcp_call(client: httpx.AsyncClient, mcp_url: str, run_id: str, tool: s
 
 async def research_node(state: AgentState) -> Dict[str, Any]:
     """
-    Execute RAG searches, market data fetch, and news retrieval via MCP.
+    Execute parallel RAG searches, market data fetch, and news retrieval via MCP.
+    
+    Args:
+        state (AgentState): The current graph state containing ticker and MCP configuration.
+        
+    Returns:
+        Dict[str, Any]: Updated state keys including rag_results, market_data, and news_data.
     """
     ticker = state["ticker"]
     run_id = state["run_id"]
